@@ -1,17 +1,27 @@
 # Contact Map Diffusion (Baseline)
 
-An end-to-end PyTorch pipeline that trains a denoising diffusion model (DDPM-style) on protein Cα distance maps. The UNet learns to predict the noise added to a map at a random timestep, and sampling then removes noise step by step to generate new maps. The pipeline then reconstructs a 3D Cα trace from a generated map using metric MDS. 
-
-### A generated map (middle) vs a real distance map (right)
-![Generated vs real distance map](images/300epochs_cond.png)
-
-A protein's 3D shape can be written in a way that is similar to an image: a 64×64 grid where the pixel at (i, j) corresponds to the the distance in Ångströms between residue *i* and residue *j* - a distance map. The brightest diagonal line refers to the distance of a residue with itself, which is always zero. Along the diagonal is the neighbouring residues, which are always ~3.8 Å apart. There can also be off-diagonal patterns. Bright patches *away* from the diagonal are contacts: parts of the chain that are far apart in sequence but fold back and touch. Dark regions are pairs that never come close. The predicted distance map can be converted into 3D coordinates, which can be used to reconstruct the protein structure using metric MDS (left). 
+A protein's 3D shape can be written in a way that is similar to an image: a 64×64 grid where the pixel at (i, j) corresponds to the the distance in Ångströms between residue *i* and residue *j* - a distance map. The brightest diagonal line refers to the distance of a residue with itself, which is always zero. Along the diagonal is the neighbouring residues, which are always ~3.8 Å apart. There can also be off-diagonal patterns. Bright patches *away* from the diagonal are contacts: parts of the chain that are far apart in sequence but fold back and touch. Dark regions are pairs that never come close. The predicted distance map can be converted into 3D coordinates, which can be used to reconstruct the protein structure using metric MDS. 
 
 This project explores whether an image-generation model can learn to produce
 physically plausible versions of those distance maps. A Stable Diffusion UNet was
 adapted to one channel and trained from scratch on PDB structures. 
 
+
+![Real distance map](images/gen_map_1A3N.png)
+*Figure 1: distance map of 1A3N (DEOXY HUMAN HEMOGLOBIN)*
+
+![Real MDS reconstruction](images/MDS_recon_1A3N.png)
+*Figure 2: MDS Reconstruction of 1A3N*
+
+!![Real structure](pdb_00001a3n_assembly-1.jpeg)
+*Figure 3: the real protein structure of 1A3N*
+*Structure image: PDB [1A3N](https://www.rcsb.org/structure/1A3N), from the RCSB PDB (rcsb.org).*
+
+
+
 ## Pipeline
+
+This is an end-to-end PyTorch pipeline that trains a denoising diffusion model (DDPM-style) on protein Cα distance maps. The UNet learns to predict the noise added to a map at a random timestep, and sampling then removes noise step by step to generate new maps. The pipeline then reconstructs a 3D Cα trace from a generated map using metric MDS. 
  
 ```
 PDB IDs → Cα coordinates → pairwise distance matrix -> 
