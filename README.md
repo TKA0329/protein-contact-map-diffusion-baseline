@@ -115,6 +115,7 @@ Initially wanted to include CFG by the addition of a Null Context. However, as C
 ## Results (Generated Maps)
 ### Unconditional
 
+Unconditional generated map, epoch 400
 ![Unconditional generated map, epoch 400](images/400epochs_uncond.png)
 
 Table 1: *Single sample per unconditional model at 50 sampling steps*
@@ -135,6 +136,7 @@ Table 1: *Single sample per unconditional model at 50 sampling steps*
 ### Conditional 
 #### General at the 400th Epoch
 
+Conditional generated map, epoch 400
 ![Conditional generated map, epoch 400](images/400epochs_cond.png)
 
 Table 2: *Single sample per conditional model at 50 sampling steps*
@@ -155,6 +157,7 @@ Table 2: *Single sample per conditional model at 50 sampling steps*
 
 #### CAHS1 
 
+Tardigrade CAHS 107838 from Paramacrobiotus richtersi generated map
 ![Tardigrade CAHS 107838 from Paramacrobiotus richtersi generated map](images/tardCAHS_cond.png)
 
 Table 3: *Single sample per conditional model at 200 sampling steps*
