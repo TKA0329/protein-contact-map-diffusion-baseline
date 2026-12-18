@@ -171,6 +171,8 @@ Table 3: *Single sample per conditional model at 200 sampling steps*
 | True Distance at Offset 20 | 30.2 Å |
 | Model Distance at Offset 20 | 20.3 Å |
 
+From the image, it can be seen that there is a narrow band widening linearly away from the diagonal, and it is dark everywhere else, indicating the absense of an off-diagonal structure, implying that it is a straight extended helix and no part of the chain folds back onto any other part. This shows that the generated map is a globule, with off-diagonal patches where the model has put two stretches of chain in contact. This makes sense because every 64-residue window in its training set, which consists of globular crystal structures is compact, and it has never been trained on a straight extended helix that keeps going. 
+
 ## Future work and Limitations
 1. Quantitative evaluation of each model and the comparison between both models 
 This is currently incomplete. The current metrics come from single samples during training at 50 sampling steps. Hence, multi-seed evaluation at ≥100 steps, and a control for whether the sequence conditioning carries information, are planned. Based on the MAE vs True score during training for the conditional model, there might be a possibility that the condition is being ignored, which needs to be explored further. This is because the loss the model can reach by producing a good generic map might be almost as low as what it could reach by using the condition, so gradient descent has little incentive to learn the harder mapping. 
