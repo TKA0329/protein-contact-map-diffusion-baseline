@@ -1,6 +1,6 @@
 # Contact Map Diffusion (Baseline)
 
-A protein's 3D shape can be written in a way that is similar to an image: a 64×64 grid where the pixel at (i, j) corresponds to the the distance in Ångströms between residue *i* and residue *j* - a distance map. The brightest diagonal line refers to the distance of a residue with itself, which is always zero. Along the diagonal is the neighbouring residues, which are always ~3.8 Å apart. There can also be off-diagonal patterns. Bright patches *away* from the diagonal are contacts: parts of the chain that are far apart in sequence but fold back and touch. Dark regions are pairs that never come close. The predicted distance map can be converted into 3D coordinates, which can be used to reconstruct the protein structure using metric MDS. 
+A protein's 3D shape can be written in a way that is similar to an image: a 64×64 grid where the pixel at (i, j) corresponds to the the distance in Ångströms between residue *i* and residue *j* - a distance map (Figure 1). The brightest diagonal line refers to the distance of a residue with itself, which is always zero. Along the diagonal is the neighbouring residues, which are always ~3.8 Å apart. There can also be off-diagonal patterns. Bright patches *away* from the diagonal are contacts: parts of the chain that are far apart in sequence but fold back and touch. Dark regions are pairs that never come close. Metric MDS converts a distance map back into 3D coordinates, giving an approximate Cα backbone trace (Figure 2) that should resemble the real structure (Figure 3).
 
 This project explores whether an image-generation model can learn to produce
 physically plausible versions of those distance maps. A Stable Diffusion UNet was
@@ -8,12 +8,15 @@ adapted to one channel and trained from scratch on PDB structures.
 
 
 ![Real distance map](images/gen_map_1A3N.png)
+
 *Figure 1: distance map of 1A3N (DEOXY HUMAN HEMOGLOBIN)*
 
 ![Real MDS reconstruction](images/MDS_recon_1A3N.png)
+
 *Figure 2: MDS Reconstruction of 1A3N*
 
-!![Real structure](pdb_00001a3n_assembly-1.jpeg)
+!![Real structure](images/pdb_00001a3n_assembly-1.jpeg)
+
 *Figure 3: the real protein structure of 1A3N*
 *Structure image: PDB [1A3N](https://www.rcsb.org/structure/1A3N), from the RCSB PDB (rcsb.org).*
 
