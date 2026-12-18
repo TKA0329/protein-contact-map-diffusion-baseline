@@ -1,0 +1,15 @@
+# downloaded structures
+pdb_raw/
+
+# model artefacts
+*.pth
+*.pt
+*.pkl
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# os
+.DS_Store
