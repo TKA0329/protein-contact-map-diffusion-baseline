@@ -197,8 +197,11 @@ Therefore, MDS traces from samples are noisy. MDS can't tell a structure from it
 ```bash
 pip install torch numpy biopython scikit-learn matplotlib tqdm fair-esm
  
-# then run the training and sampling notebook: [unconditional.ipynb]
+# then run the training and sampling notebook: [Unconditional.ipynb or conditional.ipynb]
 ```
+Note: The `versions (10 structures)` folder contains notebooks for training on just the 10 proteins unconditionally. 
+`conditional.ipynb` and `Unconditional.ipynb` are notebooks for models trained on 101 proteins.  
+
 ## Acknowledgements
  
 - UNet / attention / DDPM structure adapted from **[(https://github.com/hkproj/pytorch-stable-diffusion)]**
