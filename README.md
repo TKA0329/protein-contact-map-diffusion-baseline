@@ -6,7 +6,7 @@ An end-to-end PyTorch pipeline that trains a denoising diffusion model (DDPM-sty
  
 ```
 PDB IDs → Cα coordinates → pairwise distance matrix -> 
-                                    ESM-2 Embeddings -> clip + normalise → 64×64 window taken
+               ESM-2 Embeddings (conditional model) -> clip + normalise → 64×64 window taken
         → UNet DDPM (noise prediction) → DDPM sampling → rescale to Å → MDS → 3D Cα trace
 ```
  
@@ -71,7 +71,7 @@ initialisation to 2.46 Å at epoch 450, which is the symmetry constraint being l
 
 ### 4. Masked loss over `nn.MSELoss`
 
-Proteins shorter than `TARGET_SIZE` are padded with a sentinel value. Including those
+Before scaling up, with only 10 structures in the unconditional model, proteins shorter than `TARGET_SIZE` are padded with a sentinel value. Including those
 pixels in the loss would mean a large share of the reported error came from predicting
 a constant, making it hard to tell whether the model was learning real structure.
 
@@ -105,7 +105,7 @@ length of 64 residues. Every crop is now a full 64×64 window, so some parts are
 Did a random split between train and test data but realised some proteins could be similar so the structures are aligned (Gap Penalty: open gap score = -10, extend gap score = -0.5; BLOSUM62 scores for amino acid substitutions) and clustered using Union Find before being split. When split, the proteins in the same group are moved together into either train or test. The fold can be conserved well below the identity level where sequences look similar, so a low threshold is needed to catch homologues, and 0.40 is a conservative treshold. 
 
 ### 6. Embeddings applied to the full sequence before cropping the embeddings in conditional model
-Why? ESM is a transformer with full self-attention across the chain, so the vector for residue 100 is computed by attending to every other residue in the protein. If residues 150–200 form a sheet that pairs with residue 100, that shows up in residue 100's vector. Crop afterwards and those vectors keep that information; crop the sequence first and residue 100 only ever sees the 63 neighbours in the fragment, producing different numbers.
+Why? ESM is a transformer with full self-attention across the chain, so the vector for residue 100 is computed by attending to every other residue in the protein. Long-range dependencies learned from sequence statistics, which correlate with structural contacts, are therefore encoded in each residue's representation. For example, if residues 150–200 form a sheet that pairs with residue 100, that is represented in residue 100's vector. Cropping afterwards enables those vectors to retain that context, and cropping the sequence first causes residue 100 to only ever see the 63 neighbours in the fragment, producing different numbers.
 
 Not using flipping as an augmentation. Why? The order matters, and real chains have a direction (N->C). Each ESM embedding encodes its sequence context in the forward direction. A flipped embedding is not the embedding of the reversed sequence. 
 
@@ -171,7 +171,7 @@ Table 3: *Single sample per conditional model at 200 sampling steps*
 | True Distance at Offset 20 | 30.2 Å |
 | Model Distance at Offset 20 | 20.3 Å |
 
-From the image, it can be seen that there is a narrow band widening linearly away from the diagonal, and it is dark everywhere else, indicating the absense of an off-diagonal structure, implying that it is a straight extended helix and no part of the chain folds back onto any other part. This shows that the generated map is a globule, with off-diagonal patches where the model has put two stretches of chain in contact. This makes sense because every 64-residue window in its training set, which consists of globular crystal structures is compact, and it has never been trained on a straight extended helix that keeps going. 
+From the image, it can be seen that there is a narrow band widening linearly away from the diagonal, and it is dark everywhere else, indicating the absense of an off-diagonal structure, implying that it is a straight extended helix and no part of the chain folds back onto any other part. This shows that the generated map is a globule, with off-diagonal patches where the model has put two stretches of chain in contact. This makes sense because every 64-residue window in its training set, which consists of globular crystal structures, is compact, and it has never been trained on a straight extended helix that keeps going. 
 
 ## Future work and Limitations
 1. Quantitative evaluation of each model and the comparison between both models 
@@ -179,7 +179,6 @@ This is currently incomplete. The current metrics come from single samples durin
 
 2. Evaluate model with more steps
 Why more steps helps: During training, the reverse process is a sequence of small Gaussian updates. Each `sampler.step` does: predict x₀ from the current noisy latent, then take a step toward it. The maths behind that update is only a good approximation when the step is small: jumping 999 → 980 approximates twenty steps with one Gaussian move, which introduces discretisation error. It's the same idea as Euler integration: smaller steps, less error.
-
 The model can denoise at any t, but what it predicts at high t is necessarily blurry. At t = 999 the input is almost pure noise, so the best possible estimate of x₀ is close to the average of all training maps. If a big jump is taken from there, one commits hard to that average. With small steps, the model re-evaluates after each small amount of noise is removed, and the sample can progressively commit to one specific structure rather than staying near the mean.
 
 3. Why the conditional model's result for epoch 450 is exceptionally bad: 
