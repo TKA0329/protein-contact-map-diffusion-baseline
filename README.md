@@ -157,7 +157,7 @@ Table 2: *Single sample per conditional model at 50 sampling steps*
 
 #### CAHS1 
 
-(Tardigrade CAHS1 from Paramacrobiotus richtersi)[(https://www.uniprot.org/uniprotkb/P0CU51/entry)] generated map
+[Tardigrade CAHS1 from Paramacrobiotus richtersi](https://www.uniprot.org/uniprotkb/P0CU51/entry) generated map
 ![Tardigrade CAHS 107838 from Paramacrobiotus richtersi generated map](images/tardCAHS_cond.png)
 
 Table 3: *Single sample per conditional model at 200 sampling steps*
