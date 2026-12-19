@@ -6,20 +6,9 @@ This project explores whether an image-generation model can learn to produce
 physically plausible versions of those distance maps. A Stable Diffusion UNet was
 adapted to one channel and trained from scratch on PDB structures. 
 
-
-![Real distance map](images/gen_map_1A3N.png)
-
-*Figure 1: distance map of 1A3N (DEOXY HUMAN HEMOGLOBIN)*
-
-![Real MDS reconstruction](images/MDS_recon_1A3N.png)
-
-*Figure 2: MDS Reconstruction of 1A3N*
-
-!![Real structure](images/pdb_00001a3n_assembly-1.jpeg)
-
-*Figure 3: the real protein structure of 1A3N*
-*Structure image: PDB [1A3N](https://www.rcsb.org/structure/1A3N), from the RCSB PDB (rcsb.org).*
-
+| Structure (PDB 1PGA) | Distance map | MDS reconstruction |
+|:---:|:---:|:---:|
+| ![structure](images/pdb_00001pga_assembly-1.jpeg) | ![map](images/gen_map_1PGA.png) | ![mds](images/MDS_recon_1PGA.png) |
 
 
 ## Pipeline
@@ -133,6 +122,9 @@ Not using flipping as an augmentation. Why? The order matters, and real chains h
 
 ### 7. No CFG. 
 Initially wanted to include CFG by the addition of a Null Context. However, as CFG amplifies the difference between conditional and unconditional predictions, and since the conditioning might not have carried measurable signal at this dataset size (explained above), there is nothing for CFG to amplify.
+
+### Scaling down the model from the original Stable Diffusion (SD) code. 
+SD uses 320 / 640 / 1280 at the three resolution levels, and my model uses 64 / 128 / 256. My model also uses one input and output channel instead of four, a 64-dimensional time embedding instead of 320, and context width 480 (ESM-2 35M) rather than 768 (CLIP).
 
 ## Results (Generated Maps)
 ### Unconditional
