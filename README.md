@@ -10,7 +10,7 @@ adapted to one channel and trained from scratch on PDB structures.
 |:---:|:---:|:---:|
 | Figure 1 ![structure](images/pdb_00001pga_assembly-1.jpeg) | Figure 2 ![map](images/gen_map_1PGA.png) | Figure 3 ![mds](images/MDS_recon_1PGA.png) |
 
-Structure image: PDB [1PGA](https://www.rcsb.org/structure/1PGA), from the RCSB PDB (rcsb.org)
+Structure image: PDB [1PGA (B1 domain of streptococcal protein G)](https://www.rcsb.org/structure/1PGA), from the RCSB PDB (rcsb.org)
 
 
 ## Pipeline
