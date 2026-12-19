@@ -8,7 +8,7 @@ adapted to one channel and trained from scratch on PDB structures.
 
 | Structure (PDB 1PGA) | Distance map | MDS reconstruction |
 |:---:|:---:|:---:|
-| ![structure](images/pdb_00001pga_assembly-1.jpeg) | ![map](images/gen_map_1PGA.png) | ![mds](images/MDS_recon_1PGA.png) |
+| Figure 1 ![structure](images/pdb_00001pga_assembly-1.jpeg) | Figure 2 ![map](images/gen_map_1PGA.png) | Figure 3 ![mds](images/MDS_recon_1PGA.png) |
 
 
 ## Pipeline
